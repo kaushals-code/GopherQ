@@ -2,7 +2,7 @@ package managers
 
 import (
 	"fmt"
-	"gopherq/queue"
+	"github.com/kaushals-code/gopherq/queue"
 	"log"
 )
 
@@ -25,14 +25,20 @@ func getQueueById(id int) (*queue.Queue, error) {
 	return nil, fmt.Errorf("Cannot find the queue with id %d", id)
 }
 
-func AddRequest(dom string, qid int) error {
+func AddRequest(
+	qid int,
+	method string,
+	url string,
+	headers string,
+	body []byte,
+) error {
 	q, err := getQueueById(qid)
 
 	if err != nil {
 		return err
 	}
 
-	q.AddRequest(dom)
+	q.AddRequest(method, url, headers, body)
 
 	return nil
 }

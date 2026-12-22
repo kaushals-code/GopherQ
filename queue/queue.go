@@ -1,8 +1,8 @@
 package queue
 
 import (
-	"gopherq/request"
-	"gopherq/workerpool"
+	"github.com/kaushals-code/gopherq/request"
+	"github.com/kaushals-code/gopherq/workerpool"
 )
 
 type Queue struct {
@@ -15,8 +15,13 @@ func (q Queue) ID() int {
 	return q.id
 }
 
-func (q *Queue) AddRequest(dom string) {
-	r := request.NewRequest(dom)
+func (q *Queue) AddRequest(
+	method string,
+	url string,
+	headers string,
+	body []byte,
+) {
+	r := request.NewRequest(method, url, headers, body)
 
 	q.workerpool.AddReqToPool(*r)
 	q.totalReqs++

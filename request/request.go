@@ -1,9 +1,5 @@
 package request
 
-import (
-	"time"
-)
-
 var id = 1
 
 type Request struct {
@@ -25,11 +21,11 @@ func NewRequest(
 	body []byte,
 ) *Request {
 	id++
-	return &Request{
-		id:     id - 1,
+	return &Request {
+		id: id - 1,
 		method: method,
 		url: url,
 		headers: headers,
-		body: body
+		body: body,
 	}
 }

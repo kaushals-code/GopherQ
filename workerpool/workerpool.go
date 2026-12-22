@@ -1,7 +1,7 @@
 package workerpool
 
 import (
-	"gopherq/request"
+	"github.com/kaushals-code/gopherq/request"
 	"sync"
 )
 

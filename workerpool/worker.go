@@ -1,12 +1,13 @@
 package workerpool
 
 import (
-	"fmt"
-	"gopherq/request"
+	"github.com/kaushals-code/gopherq/request"
 	"math"
 	"math/rand"
 	"sync"
 	"time"
+	"net/http"
+	"log"
 )
 
 var wid = 1
@@ -52,13 +53,15 @@ func (w *Worker) Start(reqs <-chan request.Request, wg *sync.WaitGroup) {
 		for req := range reqs {
 			// time.Sleep(simulateWork())
 
-			res, err := http.Get("localhost:8000/process")
+			res, err := http.Get("http://localhost:8000/process")
 
 			if err != nil {
 				log.Println("There is some error\n")
 			}
 
-			log.Println("%d: %s", req.ID(), res)
+			log.Printf("%d: %s", req.ID(), res.Status)
+
+			defer res.Body.Close()
 
 			// fmt.Printf("%d ", req.ID())
 		}

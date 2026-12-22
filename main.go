@@ -1,14 +1,27 @@
 package main
 
 import (
-	"fmt"
-	"managers"
+	"time"
+	"log"
+
+	"github.com/kaushals-code/gopherq/managers"
+	//"github.com/kaushals-code/gopherq/queue"
+	//"github.com/kaushals-code/gopherq/request"
+	//"github.com/kaushals-code/gopherq/workerpool"
 )
 
 func main() {
 	q := managers.MakeNewQueue()
 	
-	for(i := 0; i < 100; i++) {
-		q.AddRequest()
+	for i := 0; i < 100; i++ {
+		err := managers.AddRequest(q, "GET", "localhost:8000/process", "", nil)
 
+		if err != nil {
+			log.Println(err)
+		}
+	}
+
+	t := time.Now()
+	managers.Start(q)
+	log.Printf("Time Taken: %s", time.Since(t))
 }

@@ -1,7 +1,7 @@
 package queue
 
 import (
-	"gopherq/workerpool"
+	"github.com/kaushals-code/gopherq/workerpool"
 )
 
 var id = 1
