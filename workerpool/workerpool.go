@@ -6,7 +6,7 @@ import (
 )
 
 var id = 1
-var WORKERS_CNT = 9
+// var WORKERS_CNT = 
 
 type WorkerPool struct {
 	id   int
@@ -20,7 +20,6 @@ func (w *WorkerPool) ID() int {
 
 func NewWorkerPool(capacity int) *WorkerPool {
 	id++
-
 	return &WorkerPool{
 		id:   id - 1,
 		reqs: make(chan request.Request, capacity),
@@ -32,8 +31,16 @@ func (w *WorkerPool) AddReqToPool(r request.Request) {
 }
 
 func (w *WorkerPool) Start() {
+	cnt := len(w.reqs)
 
-	for i := 0; i < WORKERS_CNT; i++ {
+	worker_count := cnt / 30
+	
+	// if only 30 requests are present
+	if worker_count == 0 {
+		worker_count = 1
+	}
+
+	for i := 0; i < worker_count; i++ {
 		w.wg.Add(1)
 		nw := MakeNewWorker()
 		nw.Start(w.reqs, &w.wg)

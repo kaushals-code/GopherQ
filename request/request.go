@@ -14,6 +14,10 @@ func (r Request) ID() int {
 	return r.id
 }
 
+func (r Request) URL() string {
+	return r.url
+}
+
 func NewRequest(
 	method string,
 	url string,

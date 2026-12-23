@@ -53,7 +53,7 @@ func (w *Worker) Start(reqs <-chan request.Request, wg *sync.WaitGroup) {
 		for req := range reqs {
 			// time.Sleep(simulateWork())
 
-			res, err := http.Get("http://localhost:8000/process")
+			res, err := http.Get(req.URL())
 
 			if err != nil {
 				log.Println("There is some error\n")

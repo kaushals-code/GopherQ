@@ -8,7 +8,7 @@ import (
 type Queue struct {
 	id         int
 	workerpool *workerpool.WorkerPool
-	totalReqs  int
+	// totalReqs  int
 }
 
 func (q Queue) ID() int {
@@ -24,7 +24,7 @@ func (q *Queue) AddRequest(
 	r := request.NewRequest(method, url, headers, body)
 
 	q.workerpool.AddReqToPool(*r)
-	q.totalReqs++
+	// q.totalReqs++
 }
 
 func (q *Queue) Start() {

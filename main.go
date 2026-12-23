@@ -13,8 +13,8 @@ import (
 func main() {
 	q := managers.MakeNewQueue()
 	
-	for i := 0; i < 100; i++ {
-		err := managers.AddRequest(q, "GET", "localhost:8000/process", "", nil)
+	for i := 0; i < 1000; i++ {
+		err := managers.AddRequest(q, "GET", "https://jsonplaceholder.typicode.com/posts/1", "", nil)
 
 		if err != nil {
 			log.Println(err)

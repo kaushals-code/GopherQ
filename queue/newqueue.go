@@ -13,6 +13,5 @@ func New() *Queue {
 	return &Queue{
 		id:         id - 1,
 		workerpool: workerpool.NewWorkerPool(DEF_CHAN_CAP),
-		totalReqs:  0,
 	}
 }
