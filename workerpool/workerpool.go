@@ -12,6 +12,7 @@ type WorkerPool struct {
 	id   int
 	reqs chan request.Request
 	wg   sync.WaitGroup
+	wc   int // worker count
 }
 
 func (w *WorkerPool) ID() int {
@@ -23,6 +24,7 @@ func NewWorkerPool(capacity int) *WorkerPool {
 	return &WorkerPool{
 		id:   id - 1,
 		reqs: make(chan request.Request, capacity),
+		wc: 1,
 	}	
 }
 
@@ -31,21 +33,29 @@ func (w *WorkerPool) AddReqToPool(r request.Request) {
 }
 
 func (w *WorkerPool) Start() {
-	cnt := len(w.reqs)
-
-	worker_count := cnt / 30
-	
-	// if only 30 requests are present
-	if worker_count == 0 {
-		worker_count = 1
-	}
-
-	for i := 0; i < worker_count; i++ {
+	cnt := w.Count_Calculate()
+	for i := 0; i < cnt; i++ {
 		w.wg.Add(1)
 		nw := MakeNewWorker()
-		nw.Start(w.reqs, &w.wg)
+		w.wc++
+		nw.Start(w.reqs, &w.wg, w)
 	}
+}
 
+func (w *WorkerPool) AddWorker() {
+	w.wg.Add(1)
+	nw := MakeNewWorker()
+	w.wc++
+	nw.Start(w.reqs, &w.wg, w)
+}
+
+func (w *WorkerPool) Count_Calculate() int {
+	cnt := len(w.reqs)
+	worker_count := (cnt + 29) / 30
+	if worker_count < 1 {
+		worker_count = 1
+	}
+	return worker_count
 }
 
 func (w *WorkerPool) Wait() {
