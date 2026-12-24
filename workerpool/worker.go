@@ -2,6 +2,7 @@ package workerpool
 
 import (
 	"github.com/kaushals-code/gopherq/request"
+	// "github.com/kaushals-code/gopherq/workerpool"
 	"math"
 	"math/rand"
 	"sync"
@@ -46,7 +47,7 @@ func simulateWork() time.Duration {
 	return time.Duration(ms * float64(time.Millisecond))
 }
 
-func (w *Worker) Start(reqs <-chan request.Request, wg *sync.WaitGroup) {
+func (w *Worker) Start(reqs <-chan request.Request, wg *sync.WaitGroup, wp *WorkerPool) {
 	go func() {
 		defer wg.Done()
 
@@ -64,6 +65,19 @@ func (w *Worker) Start(reqs <-chan request.Request, wg *sync.WaitGroup) {
 			defer res.Body.Close()
 
 			// fmt.Printf("%d ", req.ID())
+
+			req := wp.Count_Calculate()
+
+			if wp.wc > req {
+				if wp.wc >= 0 {
+					// wg.Done()
+					wp.wc--
+				} else {
+					// pass
+				}
+			} else if wp.wc < req {
+				wp.AddWorker()
+			}
 		}
 	}()
 
