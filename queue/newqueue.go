@@ -5,7 +5,7 @@ import (
 )
 
 var id = 1
-var DEF_CHAN_CAP = 10000
+var DEF_CHAN_CAP = 100500 // 1,00,500
 
 func New() *Queue {
 	id++
