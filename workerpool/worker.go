@@ -66,7 +66,11 @@ func (w *Worker) Start(reqs <-chan request.Request, wg *sync.WaitGroup, wp *Work
 
 			// fmt.Printf("%d ", req.ID())
 
-			req := wp.Count_Calculate()
+			// req := wp.Count_Calculate()
+			req := len(wp.reqs) / 30
+			if req == 0 {
+				req = 1
+			}
 
 			if wp.wc > req {
 				if wp.wc >= 0 {

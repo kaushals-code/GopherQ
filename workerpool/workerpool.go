@@ -33,7 +33,12 @@ func (w *WorkerPool) AddReqToPool(r request.Request) {
 }
 
 func (w *WorkerPool) Start() {
-	cnt := w.Count_Calculate()
+	// cnt := w.Count_Calculate()
+	cnt := len(w.reqs) / 30
+	if cnt == 0 {
+		cnt = 1
+	}
+
 	for i := 0; i < cnt; i++ {
 		w.wg.Add(1)
 		nw := MakeNewWorker()
@@ -49,6 +54,8 @@ func (w *WorkerPool) AddWorker() {
 	nw.Start(w.reqs, &w.wg, w)
 }
 
+// Need to implement this as a new service
+/*
 func (w *WorkerPool) Count_Calculate() int {
 	cnt := len(w.reqs)
 	worker_count := (cnt + 29) / 30
@@ -56,7 +63,8 @@ func (w *WorkerPool) Count_Calculate() int {
 		worker_count = 1
 	}
 	return worker_count
-}
+}   
+*/
 
 func (w *WorkerPool) Wait() {
 	close(w.reqs)
